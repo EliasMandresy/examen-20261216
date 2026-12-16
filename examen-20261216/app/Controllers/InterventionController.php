@@ -27,4 +27,16 @@ class InterventionController
         $data = Flight::request()->data;
         Flight::redirect('/liste');
     }
+        public function listeParJour(): void
+    {
+        $date = Flight::request()->query->date ?? date('Y-m-d');
+
+        $model = new InterventionModel(Flight::db());
+        $lignes = $model->listeParJour($date);
+
+        Flight::render('liste_jour', [
+            'date'   => $date,
+            'lignes' => $lignes,
+        ]);
+    }
 }
